@@ -16,7 +16,7 @@ const smallvecPeople = [
   {
     handle: "jdm",
     name: "Josh Bowman-Matthews",
-    role: "Servo project supervisor",
+    role: "Former maintainer",
     initials: "JB",
     href: "https://github.com/sponsors/jdm",
     action: "Sponsor on GitHub",
