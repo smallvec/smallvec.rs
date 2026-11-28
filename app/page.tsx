@@ -36,7 +36,7 @@ const smallvecPeople = [
   {
     handle: "GauravPawar101",
     name: "Gaurav Pawar",
-    role: "Contributor · Issue triage",
+    role: "Core contributor",
     initials: "GP",
     href: "https://github.com/sponsors/GauravPawar101",
     action: "Sponsor on GitHub",
@@ -46,7 +46,7 @@ const smallvecPeople = [
   {
     handle: "pedrodesu",
     name: "Pedro Nobre",
-    role: "Contributor",
+    role: "Fuzzer developer",
     initials: "PN",
     href: "https://github.com/pedrodesu",
     action: "View GitHub profile",
@@ -56,7 +56,7 @@ const smallvecPeople = [
   {
     handle: "Divyansh089",
     name: "Divyansh Patel",
-    role: "Member",
+    role: "Feature developer",
     initials: "DP",
     href: "https://github.com/Divyansh089",
     action: "View GitHub profile",
@@ -66,7 +66,7 @@ const smallvecPeople = [
   {
     handle: "taylordotfish",
     name: "taylor.fish",
-    role: "Member",
+    role: "Add-syntax maintainer",
     initials: "TF",
     href: "https://github.com/taylordotfish",
     action: "View GitHub profile",
