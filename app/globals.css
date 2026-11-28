@@ -431,9 +431,7 @@ h1 em, h2 em {
 .project-sponsor-card:hover { border-color: #9dad87; background: rgba(255, 255, 255, .8); }
 .project-sponsor-brand { width: 100%; min-height: 100px; display: flex; align-items: center; gap: 14px; }
 .project-sponsor-brand img { display: block; max-width: 100%; height: auto; object-fit: contain; }
-.project-sponsor-brand-thanks img { width: 72px; height: 72px; flex: 0 0 auto; }
 .project-sponsor-brand strong { font-size: 24px; letter-spacing: -.6px; }
-.project-sponsor-brand-private strong { font-size: 21px; letter-spacing: -.4px; }
 .project-sponsor-card span { display: inline-flex; align-items: center; gap: 6px; color: var(--green-dark); font-size: 10px; font-weight: 700; }
 .project-sponsor-card svg { width: 12px; height: 12px; }
 
