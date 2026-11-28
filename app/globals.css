@@ -399,8 +399,9 @@ h1 em, h2 em {
 .contributor-group-heading h3 { margin: 0; color: var(--ink); font-size: 14px; font-weight: 700; }
 .contributor-group-heading p { margin: 0; color: var(--muted); font-size: 10px; }
 .contributors-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.contributors-grid-community { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .contributor-card { grid-column: span 2; min-height: 136px; display: flex; flex-direction: column; justify-content: space-between; padding: 18px; border: 1px solid var(--responsibility-border, #d9ddd3); border-radius: 4px; background: rgba(255, 255, 255, .5); }
-.contributors-grid-community .contributor-card:nth-last-child(-n+2) { grid-column: span 3; }
+.contributors-grid-community .contributor-card { grid-column: auto; }
 .contributor-card-maintainer { --responsibility-border: #789447; }
 .contributor-card-project-supervisor { --responsibility-border: #5f8d9c; }
 .contributor-card-former-maintainer { --responsibility-border: #a19b8d; }
@@ -513,9 +514,9 @@ h1 em, h2 em {
   .work-grid .work-card,
   .work-card:nth-last-child(-n+2) { grid-column: auto; }
   .contributors-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .contributors-grid-community .contributor-card:nth-last-child(-n+2) { grid-column: auto; }
   .contributors-grid .contributor-card { grid-column: auto; }
   .contributors-grid .contributor-card:last-child { grid-column: 1 / -1; }
+  .contributors-grid-community .contributor-card:last-child { grid-column: auto; }
   .contributors-heading { gap: 32px; }
   .funding-card { gap: 38px; padding: 50px 42px; }
   .stats-inner { grid-template-columns: repeat(4, 1fr); padding-block: 16px; }
