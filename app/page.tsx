@@ -1,14 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 
-const alejandroSponsorUrl = "https://github.com/sponsors/alejandro-vaz";
+const smallvecOpenCollectiveUrl = "https://opencollective.com/smallvec";
 const smallvecPeople = [
   {
     handle: "alejandro-vaz",
     name: "Alejandro Vaz",
     role: "Maintainer",
     initials: "AV",
-    href: alejandroSponsorUrl,
+    href: smallvecOpenCollectiveUrl,
     action: "Support SmallVec maintenance",
     group: "leadership",
     responsibility: "maintainer",
@@ -86,14 +86,6 @@ function ArrowUpRight() {
   );
 }
 
-function GitHubMark() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.7 2.62 1.2 3.26.92.1-.71.4-1.2.71-1.48-2.47-.28-5.07-1.24-5.07-5.5 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.62 10.62 0 0 1 5.55 0c2.11-1.44 3.04-1.14 3.04-1.14.61 1.53.23 2.67.12 2.95.71.78 1.14 1.77 1.14 2.99 0 4.27-2.6 5.21-5.09 5.49.4.35.76 1.02.76 2.06v3.07c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z" />
-    </svg>
-  );
-}
-
 export default function Home() {
   return (
     <>
@@ -108,7 +100,7 @@ export default function Home() {
           <span>smallvec</span>
         </Link>
 
-        <a className="nav-sponsor" href={alejandroSponsorUrl} target="_blank" rel="noreferrer">
+        <a className="nav-sponsor" href={smallvecOpenCollectiveUrl} target="_blank" rel="noreferrer">
           <span className="nav-sponsor-full">Support SmallVec maintenance</span>
           <span className="nav-sponsor-short">Support</span>
           <ArrowUpRight />
@@ -127,8 +119,8 @@ export default function Home() {
               appreciated too and help sustain this work.
             </p>
             <div className="hero-actions">
-              <a className="button button-primary" href={alejandroSponsorUrl} target="_blank" rel="noreferrer">
-                <GitHubMark /> Support SmallVec maintenance <ArrowUpRight />
+              <a className="button button-primary" href={smallvecOpenCollectiveUrl} target="_blank" rel="noreferrer">
+                Support SmallVec maintenance <ArrowUpRight />
               </a>
             </div>
             <p className="goal-note"><span>Next monthly goal</span> $500 to afford a second maintainer</p>
@@ -157,7 +149,7 @@ export default function Home() {
             <div className="stat-item"><strong>1.5<span>B</span></strong><span>downloads overall</span></div>
             <div className="stat-item"><strong>160<span>k</span></strong><span>dependent crates</span></div>
             <div className="stat-item"><strong>40<span>%</span></strong><span>of the Rust ecosystem</span></div>
-            <div className="stat-item"><strong>410<span>M</span></strong><span>downloads in the last 90 days</span></div>
+            <div className="stat-item"><strong>425<span>M</span></strong><span>downloads in the last 90 days</span></div>
           </div>
           <p className="stats-source">
             Figures as of November 2026. Download counts: <a href="https://crates.io/crates/smallvec" target="_blank" rel="noreferrer">crates.io</a>.
@@ -345,7 +337,7 @@ export default function Home() {
               <p className="eyebrow">Individual sponsorships</p>
               <h2>Support the people behind SmallVec</h2>
             </div>
-            <p>Use a “Sponsor on GitHub” link to sponsor that person directly; profile links simply open their GitHub profile. These individual sponsorships are separate from the SmallVec maintenance goal. To fund that work, <a href="#funding">support the SmallVec maintenance goal</a>.</p>
+            <p>Sponsorship links open each person’s funding page; profile links simply open their GitHub profile. These individual sponsorships are separate from the SmallVec maintenance goal. To fund that work, <a href="#funding">support the SmallVec maintenance goal</a>.</p>
           </div>
           <div className="contributor-groups">
             <section className="contributor-group" aria-labelledby="leadership-title">
@@ -429,12 +421,12 @@ export default function Home() {
                 <ul>
                   <li>Logo on the SmallVec website and crates.io README</li>
                   <li>Priority support</li>
-                  <li>Monthly email updates</li>
+                  <li>Monthly Open Collective updates</li>
                 </ul>
               </div>
               <p>The first $250 monthly goal is reached. This next goal would help afford a second maintainer.</p>
-              <a className="button button-light" href={alejandroSponsorUrl} target="_blank" rel="noreferrer">
-                <GitHubMark /> Support SmallVec maintenance <ArrowUpRight />
+              <a className="button button-light" href={smallvecOpenCollectiveUrl} target="_blank" rel="noreferrer">
+                Support SmallVec maintenance <ArrowUpRight />
               </a>
               <span className="github-handle">Supporting <strong>SmallVec maintenance</strong></span>
             </div>
@@ -449,11 +441,11 @@ export default function Home() {
             <div className="faq-list">
               <details className="faq-item">
                 <summary>Who receives the money?</summary>
-                <p>Sponsorship is processed through Alejandro’s GitHub Sponsors page and supports the crate’s ongoing maintenance. Alejandro leads this work as SmallVec’s maintainer.</p>
+                <p>Support is processed through SmallVec’s Open Collective and funds the crate’s ongoing maintenance. Alejandro leads this work as SmallVec’s maintainer.</p>
               </details>
               <details className="faq-item">
                 <summary>Can I give once?</summary>
-                <p>Yes—one-time sponsorships are appreciated. Choose the one-time option on GitHub Sponsors; monthly support contributes to the current $500 goal to help afford a second maintainer.</p>
+                <p>Yes—one-time sponsorships are appreciated. Choose the one-time option on Open Collective; monthly support contributes to the current $500 goal to help afford a second maintainer.</p>
               </details>
               <details className="faq-item">
                 <summary>What am I funding?</summary>
