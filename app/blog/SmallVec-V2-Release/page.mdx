@@ -22,6 +22,9 @@ A lot of things have changed. SmallVec V2 is quite different from V1, but primar
 2. Feature support: SmallVec V2 supports interoperability with many ecosystem crates. Amongst them,
 ; `serde`, `defmt`, `equivalent`, `heapless`, `arrayvec`, `rayon`, `arbitrary`, `rkyv`, `borsh`, `zeroize`, and many more.
 3. Idiomatic: we have made the leap to move towards more idiomatic, simpler, Rust code. This includes the deprecation of the old `smallvec!` macro in favor of a from conversion or an inline method, and the as-slice methods in favor of as-ref and as-mut. Many of these changes are even controversial within the Rust community because we have distanced ourselves from `Vec` in order to comply better with what idiomatic Rust code means.
+4. Performant: SmallVec V2 simplifies its core to reduce the overhead on key operations. Although this probably won't make a difference on the speed of most executable, because we measure SmallVec's performance on hundreds of CPU cycles, it can make a difference on programs that make intensive use of it.
+
+![Estimated CPU cycles for SmallVec V1 and V2](./smallvec-v1-v2-estimated-cycles.png)
 
 ## Further work
 
