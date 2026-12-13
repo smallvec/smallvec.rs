@@ -1,5 +1,30 @@
-# This is the page for the release of smallvec v2
+# SmallVec V2
 
-nothing else to say
+We are pleased to announce from the SmallVec team that V2 was released the 25th of December.
 
-for now
+SmallVec V2 is the long-due major version update that we, the 30th most downloaded crate on the Rust ecosystem with over 1.6B downloads and almost 170k dependents, have been working on for more than seven years.
+
+## V2's Story
+
+Back in 2019, [Matt Brubeck](https://github.com/mbrubeck), SmallVec's former maintainer, reached the conclusion that a second major version should be released since many breaking changes had to be introduced: const generics, constant constructors, the allocator API... but the work never came to an end.
+
+Although a large part of the codebase was redesigned, the project sadly got abandoned when Matt lacked time to maintain SmallVec full-time. Eventually, [he left](https://github.com/smallvec/smallvec/issues/395). 
+
+The project stayed abandoned for 10 months. Although V1 was still maintained by the Servo team, primarily by Emilio and Josh, V2 went dark.
+
+It wasn't until the new maintainer team formed at the end of August this year, led by [Alejandro Vaz](https://github.com/alejandro-vaz) and completed by [Gaurav Pawar](https://github.com/GauravPawar101), that the V2 effort reactivated. Since then, 600 PRs and issues have been resolved, and V2 is finished, with many more features than initially planned, native allocator API support, and good compile-time support.
+
+## What has Changed
+
+A lot of things have changed. SmallVec V2 is quite different from V1, but primarily, we shifted towards being native, feature-complete and idiomatic. Here's what that means.
+
+1. Native: SmallVec supports the native allocator API introduced in Rust 1.100 fully. It means that no workaround hacks are required for users that want to allocate the data structure contents with their own allocator.
+2. Feature support: SmallVec V2 supports interoperability with many ecosystem crates. Amongst them,
+; `serde`, `defmt`, `equivalent`, `heapless`, `arrayvec`, `rayon`, `arbitrary`, `rkyv`, `borsh`, `zeroize`, and many more.
+3. Idiomatic: we have made the leap to move towards more idiomatic, simpler, Rust code. This includes the deprecation of the old `smallvec!` macro in favor of a from conversion or an inline method, and the as-slice methods in favor of as-ref and as-mut. Many of these changes are even controversial within the Rust community because we have distanced ourselves from `Vec` in order to comply better with what idiomatic Rust code means.
+
+## Further work
+
+The following updates on the V2 line will further improve SmallVec. Expect better performance, more idiomatic code, and wider feature support for the ecosystem.
+
+We plan on making SmallVec a continuous community effort to make sure that the most important data structure not on the standard library stays correct, well-maintained, and fast; almost as if you were using `Vec`, whilst improving aspects where the standard library has to fall short in order to keep backwards compatibility.
