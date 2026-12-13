@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import SiteHeader, { Wordmark } from "./components/site-header";
 
 const smallvecOpenCollectiveUrl = "https://opencollective.com/smallvec";
 const smallvecPeople = [
@@ -89,23 +89,7 @@ function ArrowUpRight() {
 export default function Home() {
   return (
     <>
-      <header className="site-header">
-        <Link className="wordmark" href="/" aria-label="SmallVec home">
-          <span className="wordmark-icon" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-            <span />
-          </span>
-          <span>smallvec</span>
-        </Link>
-
-        <a className="nav-sponsor" href={smallvecOpenCollectiveUrl} target="_blank" rel="noreferrer">
-          <span className="nav-sponsor-full">Support SmallVec maintenance</span>
-          <span className="nav-sponsor-short">Support</span>
-          <ArrowUpRight />
-        </a>
-      </header>
+      <SiteHeader />
 
       <main>
         <section className="hero section-wrap" id="top">
@@ -436,10 +420,7 @@ export default function Home() {
       </main>
 
       <footer className="site-footer section-wrap">
-        <Link className="wordmark" href="/" aria-label="SmallVec home">
-          <span className="wordmark-icon" aria-hidden="true"><span /><span /><span /><span /></span>
-          <span>smallvec</span>
-        </Link>
+        <Wordmark />
         <a className="back-to-top" href="#top">Back to top ↑</a>
       </footer>
     </>
