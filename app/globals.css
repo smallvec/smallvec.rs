@@ -523,23 +523,29 @@ h1 em, h2 em {
 .blog-post-list { margin-top: 48px; border-top: 1px solid var(--line); }
 .blog-post-card { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 23px 0; border-bottom: 1px solid var(--line); }
 .blog-post-card h2 { margin: 0; font-size: clamp(23px, 3vw, 30px); letter-spacing: -1px; }
-.blog-post-card h2 a { text-decoration: none; }
-.blog-post-card h2 a:hover { color: var(--green-dark); }
-.blog-post-link { flex: 0 0 auto; color: var(--green-dark); font-size: 12px; font-weight: 700; text-decoration: none; }
+.blog-post-card h2 a { color: #a64b30; text-decoration: none; }
+.blog-post-card h2 a:hover,
+.blog-post-link:hover { color: #78351f; }
+.blog-post-link { flex: 0 0 auto; color: #a64b30; font-size: 12px; font-weight: 700; text-decoration: none; }
 .blog-post-link span { display: inline-block; margin-left: 3px; transition: transform .18s ease; }
 .blog-post-link:hover span { transform: translateX(3px); }
 .blog-empty { margin: 0; padding-block: 24px; color: var(--muted); font-size: 14px; }
 
 .blog-content > :first-child { margin-top: 0; }
 .blog-content > h1 { margin-bottom: 22px; font-size: clamp(42px, 7vw, 64px); line-height: 1.04; }
-.blog-content > h2 { margin-top: 2em; font-size: 32px; line-height: 1.15; }
-.blog-content > h3 { margin-top: 1.8em; font-size: 22px; }
+.blog-content > h2 { margin-top: 1.2em; font-size: 32px; line-height: 1.15; }
+.blog-content > h3 { margin-top: 1.2em; font-size: 22px; }
 .blog-content > p,
 .blog-content li { color: #4f5b54; font-size: 16px; line-height: 1.8; }
 .blog-content > p { margin-bottom: 1.35em; }
-.blog-content a { color: var(--green-dark); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.blog-content p,
+.blog-content li { text-align: justify; }
+.blog-content a { color: #a64b30; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.blog-content a:hover { color: #78351f; }
 .blog-content ul,
 .blog-content ol { padding-left: 1.4em; }
+.blog-content ul { list-style-type: disc; }
+.blog-content ol { list-style-type: decimal; }
 .blog-content blockquote { margin: 1.8em 0; padding-left: 20px; border-left: 2px solid var(--green-dark); color: var(--muted); }
 .blog-content pre { overflow-x: auto; padding: 18px 20px; border: 1px solid var(--line); border-radius: 5px; background: var(--paper-deep); font-size: 13px; line-height: 1.6; }
 .blog-content :not(pre) > code { padding: .12em .35em; border-radius: 3px; background: var(--paper-deep); font-size: .88em; }
