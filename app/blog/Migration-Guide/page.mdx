@@ -1,0 +1,29 @@
+# Migration Guide
+
+This guide will help you migrate from SmallVec v1 to SmallVec v2.
+
+I will assume you have an old codebase using SmallVec v1 with no features enabled, and you are migrating to the default-features v2.
+
+## How to Face the Migration
+
+Generally, everything between V1 and V2 stays compatible other than the type parameters. You shouldn't be worried if after changing the generic parameters of the data structure, the compiler gives no errors. Your program will most likely run as it used to ran in V1.
+
+The full list of changes is below.
+
+## Changes
+
+### Generic Parameters
+
+In v1, the generics of SmallVec were `<[T; N]>`. In v2, use is made of generic const parameters, so our representation is `<T, N, A = Global>`. Note the added allocator parameter that defaults to `Global`.
+
+### Inline
+
+In v1, you could write `SmallVec::from_buf`. In v2, that functionality has been renamed to `SmallVec::inline`
+
+### As slice
+
+In v1, you could write `.as_slice` to get the slice behind the SmallVec. In v2, that has been deprecated in favor of plain `.as_ref`, which is most idiomatic.
+
+### Macro
+
+The old `smallvec!` macro has been deprecated in favor of `SmallVec::inline` and `SmallVec::from`, but it is still usable.
