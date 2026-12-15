@@ -412,7 +412,7 @@ h1 em, h2 em {
 .contributors-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
 .contributors-grid-community { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .contributors-grid-leadership .contributor-card { min-height: 210px; padding: 22px; }
-.contributors-grid-leadership .contributor-identity { align-items: flex-start; flex-direction: column; gap: 14px; }
+.contributors-grid-leadership .contributor-identity { align-items: center; flex-direction: row; gap: 14px; }
 .contributors-grid-leadership .contributor-name-group strong { font-size: 14px; }
 .contributor-card { grid-column: span 2; min-height: 136px; display: flex; flex-direction: column; justify-content: space-between; padding: 18px; border: 1px solid var(--responsibility-border, #d9ddd3); border-radius: 4px; background: rgba(255, 255, 255, .5); }
 .contributors-grid-community .contributor-card { grid-column: auto; }
