@@ -296,22 +296,29 @@ export default function Home() {
         <section className="contributors-section section-wrap" id="contributors">
           <div className="contributors-heading">
             <div>
-              <p className="eyebrow">Individual sponsorships</p>
-              <h2>Support the people behind SmallVec</h2>
+              <p className="eyebrow">The people behind SmallVec</p>
+              <h2>Meet the team keeping SmallVec moving</h2>
             </div>
             <p>Sponsorship links open each person’s funding page; profile links simply open their GitHub profile. These individual sponsorships are separate from the SmallVec maintenance goal. To fund that work, <a href="#funding">support the SmallVec maintenance goal</a>.</p>
           </div>
           <div className="contributor-groups">
             <section className="contributor-group" aria-labelledby="leadership-title">
               <div className="contributor-group-heading">
-                <h3 id="leadership-title">Maintainers &amp; project leadership</h3>
+                <h3 id="leadership-title">Core team</h3>
                 <p>Current maintainer, Servo project supervisor, and former maintainer.</p>
               </div>
               <div className="contributors-grid contributors-grid-leadership">
                 {leadershipPeople.map((contributor) => (
                   <article className={`contributor-card contributor-card-${contributor.responsibility}`} key={contributor.handle}>
                     <div className="contributor-identity">
-                      <span className="contributor-avatar" aria-hidden="true">{contributor.initials}</span>
+                      <img
+                        className="contributor-avatar contributor-avatar-photo"
+                        src={`https://github.com/${contributor.handle}.png?size=192`}
+                        alt=""
+                        aria-hidden="true"
+                        loading="lazy"
+                        decoding="async"
+                      />
                       <span className="contributor-name-group">
                         <strong>{contributor.name}</strong>
                         <span className="contributor-role">{contributor.role}</span>
@@ -327,7 +334,7 @@ export default function Home() {
             </section>
             <section className="contributor-group" aria-labelledby="members-title">
               <div className="contributor-group-heading">
-                <h3 id="members-title">Members</h3>
+                <h3 id="members-title">Contributors</h3>
                 <p>People contributing to SmallVec’s development and maintenance.</p>
               </div>
               <div className="contributors-grid contributors-grid-community">
