@@ -410,8 +410,9 @@ h1 em, h2 em {
 .contributor-group-heading h3 { margin: 0; color: var(--ink); font-size: 14px; font-weight: 700; }
 .contributor-group-heading p { margin: 0; color: var(--muted); font-size: 10px; }
 .contributors-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
-.contributors-grid-community { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.contributors-grid-leadership .contributor-card { min-height: 210px; padding: 22px; }
+.contributors-grid-community { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.contributors-grid-leadership { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.contributors-grid-leadership .contributor-card { grid-column: auto; min-height: 210px; padding: 22px; }
 .contributors-grid-leadership .contributor-identity { align-items: center; flex-direction: row; gap: 14px; }
 .contributors-grid-leadership .contributor-name-group strong { font-size: 14px; }
 .contributor-card { grid-column: span 2; min-height: 136px; display: flex; flex-direction: column; justify-content: space-between; padding: 18px; border: 1px solid var(--responsibility-border, #d9ddd3); border-radius: 4px; background: rgba(255, 255, 255, .5); }
@@ -554,6 +555,10 @@ h1 em, h2 em {
 .blog-content pre { overflow-x: auto; padding: 18px 20px; border: 1px solid var(--line); border-radius: 5px; background: var(--paper-deep); font-size: 13px; line-height: 1.6; }
 .blog-content :not(pre) > code { padding: .12em .35em; border-radius: 3px; background: var(--paper-deep); font-size: .88em; }
 
+@media (max-width: 1200px) {
+  .contributors-grid-leadership { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 900px) {
   .site-nav { gap: 14px; }
   .nav-sponsor { padding-inline: 10px; font-size: 11px; }
@@ -569,8 +574,9 @@ h1 em, h2 em {
   .contributors-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .contributors-grid .contributor-card { grid-column: auto; }
   .contributors-grid .contributor-card:last-child { grid-column: 1 / -1; }
-  .contributors-grid-leadership { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .contributors-grid-leadership { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .contributors-grid-leadership .contributor-card:last-child { grid-column: auto; }
+  .contributors-grid-community { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .contributors-grid-community .contributor-card:last-child { grid-column: auto; }
   .contributors-heading { gap: 32px; }
   .funding-card { gap: 38px; padding: 50px 42px; }

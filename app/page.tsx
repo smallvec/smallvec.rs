@@ -36,12 +36,12 @@ const smallvecPeople = [
   {
     handle: "GauravPawar101",
     name: "Gaurav Pawar",
-    role: "Core contributor",
+    role: "Maintainer",
     initials: "GP",
     href: "https://github.com/sponsors/GauravPawar101",
     action: "Sponsor on GitHub",
-    group: "contributors",
-    responsibility: "triage",
+    group: "leadership",
+    responsibility: "maintainer",
   },
   {
     handle: "pedrodesu",
@@ -95,19 +95,19 @@ export default function Home() {
         <section className="hero section-wrap" id="top">
           <div className="hero-copy">
             <p className="eyebrow"><span className="status-dot" /> Open source, maintained in the open</p>
-            <h1>Help bring a second maintainer to <em>SmallVec.</em></h1>
+            <h1>Help fund SmallVec’s ongoing <em>maintenance.</em></h1>
             <p className="hero-description">
               SmallVec is used inside the Rust compiler and depended on by more than
-              160,000 crates. The first $250 monthly goal is reached. The next $500
-              goal would help afford a second maintainer. One-time sponsorships are
-              appreciated too and help sustain this work.
+              160,000 crates. The $250 monthly level supports the second
+              maintainer’s work. We now need $500 per month to fund SmallVec’s
+              ongoing maintenance. One-time sponsorships are appreciated too.
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href={smallvecOpenCollectiveUrl} target="_blank" rel="noreferrer">
                 Support SmallVec maintenance <ArrowUpRight />
               </a>
             </div>
-            <p className="goal-note"><span>Next monthly goal</span> $500 to afford a second maintainer</p>
+            <p className="goal-note"><span>Current monthly goal</span> $500 for ongoing maintenance</p>
           </div>
 
           <figure className="hero-quote">
@@ -224,7 +224,7 @@ export default function Home() {
                 I'm its new maintainer and my goal is to make SmallVec financially sustainable long-term so this critical piece of Rust infrastructure doesn't go unmaintained.
               </p>
               <p>
-                Our current goal is to raise $500/month, which would allow us to afford a second maintainer keeping SmallVec afloat.
+                Our current goal is to raise $500/month to fund SmallVec’s ongoing maintenance and keep it healthy.
               </p>
             </div>
           </div>
@@ -266,13 +266,13 @@ export default function Home() {
                 <span className="goal-marker" aria-hidden="true" />
                 <span className="goal-stage">Goal reached</span>
                 <h3 className="goal-amount">$250<span>/ month</span></h3>
-                <p>10 hours of maintenance work each week.</p>
+                <p>Support the second maintainer’s work.</p>
               </li>
               <li className="goal-step goal-step-current">
                 <span className="goal-marker" aria-hidden="true" />
                 <span className="goal-stage">Current goal</span>
                 <h3 className="goal-amount">$500<span>/ month</span></h3>
-                <p>Afford a second maintainer.</p>
+                <p>Fund SmallVec’s ongoing maintenance.</p>
               </li>
               <li className="goal-step">
                 <span className="goal-marker" aria-hidden="true" />
@@ -305,7 +305,7 @@ export default function Home() {
             <section className="contributor-group" aria-labelledby="leadership-title">
               <div className="contributor-group-heading">
                 <h3 id="leadership-title">Core team</h3>
-                <p>Current maintainer, Servo project supervisor, and former maintainer.</p>
+                <p>Current maintainers, Servo project supervisor, and former maintainer.</p>
               </div>
               <div className="contributors-grid contributors-grid-leadership">
                 {leadershipPeople.map((contributor) => (
@@ -393,7 +393,7 @@ export default function Home() {
                   <li>Monthly Open Collective updates</li>
                 </ul>
               </div>
-              <p>The first $250 monthly goal is reached. This next goal would help afford a second maintainer.</p>
+              <p>The $250 monthly level supports the second maintainer’s work. We now need $500 per month for SmallVec’s ongoing maintenance.</p>
               <a className="button button-light" href={smallvecOpenCollectiveUrl} target="_blank" rel="noreferrer">
                 Support SmallVec maintenance <ArrowUpRight />
               </a>
@@ -410,15 +410,15 @@ export default function Home() {
             <div className="faq-list">
               <details className="faq-item">
                 <summary>Who receives the money?</summary>
-                <p>Support is processed through SmallVec’s Open Collective and funds the crate’s ongoing maintenance. Alejandro leads this work as SmallVec’s maintainer.</p>
+                <p>Support is processed through SmallVec’s Open Collective and funds the crate’s ongoing maintenance. Alejandro and Gaurav maintain SmallVec.</p>
               </details>
               <details className="faq-item">
                 <summary>Can I give once?</summary>
-                <p>Yes—one-time sponsorships are appreciated. Choose the one-time option on Open Collective; monthly support contributes to the current $500 goal to help afford a second maintainer.</p>
+                <p>Yes—one-time sponsorships are appreciated. Choose the one-time option on Open Collective; monthly support contributes to the current $500 goal for SmallVec’s ongoing maintenance.</p>
               </details>
               <details className="faq-item">
                 <summary>What am I funding?</summary>
-                <p>Issue triage, reviews, testing, security fixes, and releases. The first $250 monthly goal funds ten hours of maintenance each week; the current $500 goal would help afford a second maintainer.</p>
+                <p>Issue triage, reviews, testing, security fixes, and releases. The $250 monthly level supports the second maintainer’s work; we now need $500 per month to fund this ongoing maintenance.</p>
               </details>
             </div>
           </div>
