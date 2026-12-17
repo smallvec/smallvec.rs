@@ -7,8 +7,8 @@ const smallvecPeople = [
     handle: "alejandro-vaz",
     name: "Alejandro Vaz",
     role: "Maintainer",
-    href: smallvecOpenCollectiveUrl,
-    action: "Support SmallVec maintenance",
+    href: "https://github.com/sponsors/alejandro-vaz",
+    action: "Sponsor on GitHub",
   },
   {
     handle: "jdm",
@@ -34,7 +34,7 @@ const smallvecPeople = [
   {
     handle: "pedrodesu",
     name: "Pedro Nobre",
-    role: "Fuzzer developer",
+    role: "Fuzzer maintainer",
     href: "https://github.com/pedrodesu",
     action: "View GitHub profile",
   },
@@ -56,8 +56,8 @@ const smallvecPeople = [
     handle: "fereidani",
     name: "Khashayar Fereidani",
     role: "Security expert",
-    href: "https://github.com/fereidani",
-    action: "View GitHub profile",
+    href: "https://github.com/sponsors/fereidani",
+    action: "Sponsor on GitHub",
   },
 ];
 
