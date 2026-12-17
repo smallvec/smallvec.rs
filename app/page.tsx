@@ -9,8 +9,6 @@ const smallvecPeople = [
     role: "Maintainer",
     href: smallvecOpenCollectiveUrl,
     action: "Support SmallVec maintenance",
-    group: "leadership",
-    responsibility: "maintainer",
   },
   {
     handle: "jdm",
@@ -18,8 +16,6 @@ const smallvecPeople = [
     role: "Former maintainer",
     href: "https://github.com/sponsors/jdm",
     action: "Sponsor on GitHub",
-    group: "leadership",
-    responsibility: "project-supervisor",
   },
   {
     handle: "mbrubeck",
@@ -27,8 +23,6 @@ const smallvecPeople = [
     role: "Former maintainer",
     href: "https://github.com/mbrubeck",
     action: "View GitHub profile",
-    group: "leadership",
-    responsibility: "former-maintainer",
   },
   {
     handle: "GauravPawar101",
@@ -36,8 +30,6 @@ const smallvecPeople = [
     role: "Maintainer",
     href: "https://github.com/sponsors/GauravPawar101",
     action: "Sponsor on GitHub",
-    group: "leadership",
-    responsibility: "maintainer",
   },
   {
     handle: "pedrodesu",
@@ -45,8 +37,6 @@ const smallvecPeople = [
     role: "Fuzzer developer",
     href: "https://github.com/pedrodesu",
     action: "View GitHub profile",
-    group: "contributors",
-    responsibility: "contributor",
   },
   {
     handle: "Divyansh089",
@@ -54,8 +44,6 @@ const smallvecPeople = [
     role: "Feature developer",
     href: "https://github.com/Divyansh089",
     action: "View GitHub profile",
-    group: "contributors",
-    responsibility: "contributor",
   },
   {
     handle: "taylordotfish",
@@ -63,22 +51,15 @@ const smallvecPeople = [
     role: "Add-syntax maintainer",
     href: "https://github.com/taylordotfish",
     action: "View GitHub profile",
-    group: "contributors",
-    responsibility: "contributor",
   },
   {
     handle: "fereidani",
     name: "Khashayar Fereidani",
-    role: "Contributor",
+    role: "Security expert",
     href: "https://github.com/fereidani",
     action: "View GitHub profile",
-    group: "contributors",
-    responsibility: "contributor",
   },
 ];
-
-const leadershipPeople = smallvecPeople.filter((person) => person.group === "leadership");
-const contributorPeople = smallvecPeople.filter((person) => person.group === "contributors");
 
 function ArrowUpRight() {
   return (
@@ -303,67 +284,29 @@ export default function Home() {
             </div>
             <p>Sponsorship links open each person’s funding page; profile links simply open their GitHub profile. These individual sponsorships are separate from the SmallVec maintenance goal. To fund that work, <a href="#funding">support the SmallVec maintenance goal</a>.</p>
           </div>
-          <div className="contributor-groups">
-            <section className="contributor-group" aria-labelledby="leadership-title">
-              <div className="contributor-group-heading">
-                <h3 id="leadership-title">Core team</h3>
-                <p>Current maintainers, Servo project supervisor, and former maintainer.</p>
-              </div>
-              <div className="contributors-grid contributors-grid-leadership">
-                {leadershipPeople.map((contributor) => (
-                  <article className={`contributor-card contributor-card-${contributor.responsibility}`} key={contributor.handle}>
-                    <div className="contributor-identity">
-                      <img
-                        className="contributor-avatar contributor-avatar-photo"
-                        src={`https://github.com/${contributor.handle}.png?size=192`}
-                        alt=""
-                        aria-hidden="true"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <span className="contributor-name-group">
-                        <strong>{contributor.name}</strong>
-                        <span className="contributor-role">{contributor.role}</span>
-                        <span className="contributor-handle">@{contributor.handle}</span>
-                      </span>
-                    </div>
-                    <a className="contributor-link" href={contributor.href} target="_blank" rel="noreferrer">
-                      {contributor.action} <ArrowUpRight />
-                    </a>
-                  </article>
-                ))}
-              </div>
-            </section>
-            <section className="contributor-group" aria-labelledby="members-title">
-              <div className="contributor-group-heading">
-                <h3 id="members-title">Contributors</h3>
-                <p>People contributing to SmallVec’s development and maintenance.</p>
-              </div>
-              <div className="contributors-grid contributors-grid-community">
-                {contributorPeople.map((contributor) => (
-                  <article className={`contributor-card contributor-card-${contributor.responsibility}`} key={contributor.handle}>
-                    <div className="contributor-identity">
-                      <img
-                        className="contributor-avatar contributor-avatar-photo contributor-avatar-photo-community"
-                        src={`https://github.com/${contributor.handle}.png?size=192`}
-                        alt=""
-                        aria-hidden="true"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <span className="contributor-name-group">
-                        <strong>{contributor.name}</strong>
-                        <span className="contributor-role">{contributor.role}</span>
-                        <span className="contributor-handle">@{contributor.handle}</span>
-                      </span>
-                    </div>
-                    <a className="contributor-link" href={contributor.href} target="_blank" rel="noreferrer">
-                      {contributor.action} <ArrowUpRight />
-                    </a>
-                  </article>
-                ))}
-              </div>
-            </section>
+          <div className="contributors-grid">
+            {smallvecPeople.map((person) => (
+              <article className="contributor-card" key={person.handle}>
+                <div className="contributor-identity">
+                  <img
+                    className="contributor-avatar"
+                    src={`https://github.com/${person.handle}.png?size=192`}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="contributor-name-group">
+                    <strong>{person.name}</strong>
+                    <span className="contributor-role">{person.role}</span>
+                    <span className="contributor-handle">@{person.handle}</span>
+                  </span>
+                </div>
+                <a className="contributor-link" href={person.href} target="_blank" rel="noreferrer">
+                  {person.action} <ArrowUpRight />
+                </a>
+              </article>
+            ))}
           </div>
           <p className="contributors-source">See the v2 core contributor listing in the <a href="https://github.com/servo/rust-smallvec#v2-core-contributors" target="_blank" rel="noreferrer">SmallVec repository README <ArrowUpRight /></a>.</p>
         </section>
