@@ -7,7 +7,6 @@ const smallvecPeople = [
     handle: "alejandro-vaz",
     name: "Alejandro Vaz",
     role: "Maintainer",
-    initials: "AV",
     href: smallvecOpenCollectiveUrl,
     action: "Support SmallVec maintenance",
     group: "leadership",
@@ -17,7 +16,6 @@ const smallvecPeople = [
     handle: "jdm",
     name: "Josh Bowman-Matthews",
     role: "Former maintainer",
-    initials: "JB",
     href: "https://github.com/sponsors/jdm",
     action: "Sponsor on GitHub",
     group: "leadership",
@@ -27,7 +25,6 @@ const smallvecPeople = [
     handle: "mbrubeck",
     name: "Matt Brubeck",
     role: "Former maintainer",
-    initials: "MB",
     href: "https://github.com/mbrubeck",
     action: "View GitHub profile",
     group: "leadership",
@@ -37,7 +34,6 @@ const smallvecPeople = [
     handle: "GauravPawar101",
     name: "Gaurav Pawar",
     role: "Maintainer",
-    initials: "GP",
     href: "https://github.com/sponsors/GauravPawar101",
     action: "Sponsor on GitHub",
     group: "leadership",
@@ -47,7 +43,6 @@ const smallvecPeople = [
     handle: "pedrodesu",
     name: "Pedro Nobre",
     role: "Fuzzer developer",
-    initials: "PN",
     href: "https://github.com/pedrodesu",
     action: "View GitHub profile",
     group: "contributors",
@@ -57,7 +52,6 @@ const smallvecPeople = [
     handle: "Divyansh089",
     name: "Divyansh Patel",
     role: "Feature developer",
-    initials: "DP",
     href: "https://github.com/Divyansh089",
     action: "View GitHub profile",
     group: "contributors",
@@ -67,8 +61,16 @@ const smallvecPeople = [
     handle: "taylordotfish",
     name: "taylor.fish",
     role: "Add-syntax maintainer",
-    initials: "TF",
     href: "https://github.com/taylordotfish",
+    action: "View GitHub profile",
+    group: "contributors",
+    responsibility: "contributor",
+  },
+  {
+    handle: "fereidani",
+    name: "Khashayar Fereidani",
+    role: "Contributor",
+    href: "https://github.com/fereidani",
     action: "View GitHub profile",
     group: "contributors",
     responsibility: "contributor",
@@ -341,7 +343,14 @@ export default function Home() {
                 {contributorPeople.map((contributor) => (
                   <article className={`contributor-card contributor-card-${contributor.responsibility}`} key={contributor.handle}>
                     <div className="contributor-identity">
-                      <span className="contributor-avatar" aria-hidden="true">{contributor.initials}</span>
+                      <img
+                        className="contributor-avatar contributor-avatar-photo contributor-avatar-photo-community"
+                        src={`https://github.com/${contributor.handle}.png?size=192`}
+                        alt=""
+                        aria-hidden="true"
+                        loading="lazy"
+                        decoding="async"
+                      />
                       <span className="contributor-name-group">
                         <strong>{contributor.name}</strong>
                         <span className="contributor-role">{contributor.role}</span>

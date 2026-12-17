@@ -410,7 +410,7 @@ h1 em, h2 em {
 .contributor-group-heading h3 { margin: 0; color: var(--ink); font-size: 14px; font-weight: 700; }
 .contributor-group-heading p { margin: 0; color: var(--muted); font-size: 10px; }
 .contributors-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
-.contributors-grid-community { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.contributors-grid-community { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .contributors-grid-leadership { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .contributors-grid-leadership .contributor-card { grid-column: auto; min-height: 210px; padding: 22px; }
 .contributors-grid-leadership .contributor-identity { align-items: center; flex-direction: row; gap: 14px; }
@@ -426,6 +426,7 @@ h1 em, h2 em {
 .contributor-identity { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .contributor-avatar { width: 40px; height: 40px; flex: 0 0 auto; display: grid; place-items: center; border: 1px solid #b9c59f; border-radius: 50%; color: var(--green-dark); background: #e8efd9; font: 11px "SFMono-Regular", Consolas, monospace; }
 .contributor-avatar-photo { display: block; width: 76px; height: 76px; border-color: #b9c59f; object-fit: cover; }
+.contributors-grid-community .contributor-avatar-photo { width: 40px; height: 40px; }
 .contributor-name-group { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 .contributor-name-group strong { overflow: hidden; color: var(--ink); font-size: 12px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
 .contributor-role { overflow: hidden; color: var(--green-dark); font-size: 9px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
@@ -576,7 +577,7 @@ h1 em, h2 em {
   .contributors-grid .contributor-card:last-child { grid-column: 1 / -1; }
   .contributors-grid-leadership { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .contributors-grid-leadership .contributor-card:last-child { grid-column: auto; }
-  .contributors-grid-community { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .contributors-grid-community { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .contributors-grid-community .contributor-card:last-child { grid-column: auto; }
   .contributors-heading { gap: 32px; }
   .funding-card { gap: 38px; padding: 50px 42px; }
