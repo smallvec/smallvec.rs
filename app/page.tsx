@@ -2,35 +2,35 @@ import Image from "next/image";
 import SiteHeader, { Wordmark } from "./components/site-header";
 
 const smallvecOpenCollectiveUrl = "https://opencollective.com/smallvec";
-const smallvecPeople = [
+type TeamPerson = {
+  handle: string;
+  name: string;
+  role: string;
+  detail?: string;
+  href: string;
+  action: string;
+};
+
+const smallvecMaintainers: TeamPerson[] = [
   {
     handle: "alejandro-vaz",
     name: "Alejandro Vaz",
-    role: "Maintainer",
+    role: "Executive director & maintainer",
+    detail: "Project direction, code, reviews, and releases.",
     href: "https://github.com/sponsors/alejandro-vaz",
     action: "Sponsor on GitHub",
   },
   {
-    handle: "jdm",
-    name: "Josh Bowman-Matthews",
-    role: "Former maintainer",
-    href: "https://github.com/sponsors/jdm",
-    action: "Sponsor on GitHub",
-  },
-  {
-    handle: "mbrubeck",
-    name: "Matt Brubeck",
-    role: "Former maintainer",
-    href: "https://github.com/mbrubeck",
-    action: "View GitHub profile",
-  },
-  {
     handle: "GauravPawar101",
     name: "Gaurav Pawar",
-    role: "Maintainer",
+    role: "Paid maintainer",
+    detail: "A paid member of the SmallVec team.",
     href: "https://github.com/sponsors/GauravPawar101",
     action: "Sponsor on GitHub",
   },
+];
+
+const smallvecContributors: TeamPerson[] = [
   {
     handle: "pedrodesu",
     name: "Pedro Nobre",
@@ -61,11 +61,56 @@ const smallvecPeople = [
   },
 ];
 
+const formerMaintainers: TeamPerson[] = [
+  {
+    handle: "jdm",
+    name: "Josh Bowman-Matthews",
+    role: "Former maintainer",
+    href: "https://github.com/sponsors/jdm",
+    action: "Sponsor on GitHub",
+  },
+  {
+    handle: "mbrubeck",
+    name: "Matt Brubeck",
+    role: "Former maintainer",
+    href: "https://github.com/mbrubeck",
+    action: "View GitHub profile",
+  },
+];
+
 function ArrowUpRight() {
   return (
     <svg aria-hidden="true" viewBox="0 0 16 16" fill="none">
       <path d="M4 12 12 4M5 4h7v7" stroke="currentColor" strokeWidth="1.5" />
     </svg>
+  );
+}
+
+function TeamPersonCard({ person, featured = false }: { person: TeamPerson; featured?: boolean }) {
+  return (
+    <article className={`team-person-card${featured ? " team-person-card-featured" : ""}`}>
+      <div className="team-person-identity">
+        <img
+          className="team-person-avatar"
+          src={`https://github.com/${person.handle}.png?size=192`}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+        />
+        <div className="team-person-name-group">
+          <h4>{person.name}</h4>
+          <a className="team-person-handle" href={`https://github.com/${person.handle}`} target="_blank" rel="noreferrer">
+            @{person.handle}
+          </a>
+        </div>
+      </div>
+      <p className="team-person-role">{person.role}</p>
+      {person.detail && <p className="team-person-detail">{person.detail}</p>}
+      <a className="team-person-link" href={person.href} target="_blank" rel="noreferrer">
+        {person.action} <ArrowUpRight />
+      </a>
+    </article>
   );
 }
 
@@ -276,39 +321,84 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="contributors-section section-wrap" id="contributors">
-          <div className="contributors-heading">
-            <div>
-              <p className="eyebrow">The people behind SmallVec</p>
-              <h2>Meet the team keeping SmallVec moving</h2>
+        <section className="team-section" id="contributors" aria-labelledby="team-title">
+          <div className="section-wrap team-inner">
+            <div className="team-heading">
+              <div>
+                <p className="eyebrow">The people behind SmallVec</p>
+                <h2 id="team-title">A hands-on team for foundational Rust code.</h2>
+              </div>
+              <p>A project lead who still works in the code, a paid maintainer, and contributors focused on the parts they know best.</p>
             </div>
-            <p>Sponsorship links open each person’s funding page; profile links simply open their GitHub profile. These individual sponsorships are separate from the SmallVec maintenance goal. To fund that work, <a href="#funding">support the SmallVec maintenance goal</a>.</p>
-          </div>
-          <div className="contributors-grid">
-            {smallvecPeople.map((person) => (
-              <article className="contributor-card" key={person.handle}>
-                <div className="contributor-identity">
-                  <img
-                    className="contributor-avatar"
-                    src={`https://github.com/${person.handle}.png?size=192`}
-                    alt=""
-                    aria-hidden="true"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <span className="contributor-name-group">
-                    <strong>{person.name}</strong>
-                    <span className="contributor-role">{person.role}</span>
-                    <span className="contributor-handle">@{person.handle}</span>
-                  </span>
+
+            <div className="team-map">
+              <section className="team-layer team-core" aria-labelledby="team-core-title">
+                <div className="team-layer-heading">
+                  <div>
+                    <span className="team-kicker">01 / Core team</span>
+                    <h3 id="team-core-title">Maintainers</h3>
+                  </div>
+                  <p>Project leadership and day-to-day stewardship</p>
                 </div>
-                <a className="contributor-link" href={person.href} target="_blank" rel="noreferrer">
-                  {person.action} <ArrowUpRight />
-                </a>
-              </article>
-            ))}
+                <div className="team-core-grid">
+                  {smallvecMaintainers.map((person) => (
+                    <TeamPersonCard key={person.handle} person={person} featured />
+                  ))}
+                </div>
+              </section>
+
+              <div className="team-branch" aria-hidden="true"><span /></div>
+
+              <section className="team-layer team-specialists" aria-labelledby="team-specialists-title">
+                <div className="team-layer-heading">
+                  <div>
+                    <span className="team-kicker">02 / Specialist contributors</span>
+                    <h3 id="team-specialists-title">Focused work, shared ownership</h3>
+                  </div>
+                  <p>Four contributors focused on fuzzing, features, add-syntax, and security</p>
+                </div>
+                <div className="team-contributors-grid">
+                  {smallvecContributors.map((person) => (
+                    <TeamPersonCard key={person.handle} person={person} />
+                  ))}
+                </div>
+              </section>
+
+              <div className="team-support-grid">
+                <section className="team-support-card team-former-card" aria-labelledby="team-former-title">
+                  <div className="team-layer-heading">
+                    <div>
+                      <span className="team-kicker">Project history</span>
+                      <h3 id="team-former-title">Former maintainers</h3>
+                    </div>
+                    <span className="team-count">02</span>
+                  </div>
+                  <div className="team-former-list">
+                    {formerMaintainers.map((person) => (
+                      <TeamPersonCard key={person.handle} person={person} />
+                    ))}
+                  </div>
+                </section>
+
+                <section className="team-support-card team-security-card" aria-labelledby="team-security-title">
+                  <div className="team-layer-heading">
+                    <div>
+                      <span className="team-kicker">Security partner</span>
+                      <h3 id="team-security-title">Independent research</h3>
+                    </div>
+                    <span className="team-security-mark" aria-hidden="true">A</span>
+                  </div>
+                  <div className="team-security-content">
+                    <p className="team-security-name">AEON INC.</p>
+                    <p>Aeon Inc. conducts security research on the SmallVec codebase, helping us examine the low-level code that needs careful review.</p>
+                    <span className="team-security-tag">Codebase security research</span>
+                  </div>
+                </section>
+              </div>
+            </div>
+
+            <p className="team-footnote">Personal GitHub sponsorship links support individuals; the <a href="#funding">SmallVec maintenance goal</a> funds the project. See the <a href="https://github.com/servo/rust-smallvec#v2-core-contributors" target="_blank" rel="noreferrer">repository’s v2 core contributor listing <ArrowUpRight /></a>.</p>
           </div>
-          <p className="contributors-source">See the v2 core contributor listing in the <a href="https://github.com/servo/rust-smallvec#v2-core-contributors" target="_blank" rel="noreferrer">SmallVec repository README <ArrowUpRight /></a>.</p>
         </section>
 
         <section className="project-sponsors-section section-wrap" aria-labelledby="project-sponsors-title">
