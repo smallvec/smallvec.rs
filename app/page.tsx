@@ -34,6 +34,16 @@ const smallvecMaintainers: TeamPerson[] = [
   },
 ];
 
+const individualMaintainers: TeamPerson[] = [
+  {
+    handle: "pedrodesu",
+    name: "Pedro Nobre",
+    role: "Fuzzer maintainer",
+    href: "https://github.com/pedrodesu",
+    action: "View GitHub profile",
+  },
+];
+
 const smallvecContributors: TeamPerson[] = [
   {
     handle: "Divyansh089",
@@ -318,50 +328,62 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="team-section" id="contributors" aria-labelledby="team-title">
+        <section className="team-section" id="contributors" aria-label="SmallVec team structure">
           <div className="section-wrap">
-            <div className="team-tree">
-              <div className="team-tree-root">
-                <Image src="/smallvec-mark.svg" alt="" width={28} height={28} />
-                <h2 id="team-title">SmallVec</h2>
-              </div>
-              <div className="team-tree-groups">
-                <section className="team-tree-group" aria-labelledby="team-maintainers-title">
-                  <h3 id="team-maintainers-title">Maintainers <span>03</span></h3>
+            <div className="team-layout">
+              <div className="team-active-tree">
+                <section className="team-card team-governance" aria-labelledby="team-governance-title">
+                  <h3 id="team-governance-title">Project governance</h3>
                   <ul className="team-tree-list">
                     {smallvecMaintainers.map((person) => <TeamTreePerson key={person.handle} person={person} />)}
                   </ul>
                 </section>
 
-                <section className="team-tree-group" aria-labelledby="team-contributors-title">
-                  <h3 id="team-contributors-title">Contributors <span>03</span></h3>
+                <div className="team-level-row">
+                  <section className="team-card team-individual-maintainers" aria-labelledby="team-individual-title">
+                    <h3 id="team-individual-title">Individual maintainers</h3>
+                    <ul className="team-tree-list">
+                      {individualMaintainers.map((person) => <TeamTreePerson key={person.handle} person={person} />)}
+                    </ul>
+                  </section>
+
+                  <section className="team-card team-former-maintainers" aria-labelledby="team-former-title">
+                    <h3 id="team-former-title">Former maintainers</h3>
+                    <ul className="team-tree-list">
+                      {formerMaintainers.map((person) => <TeamTreePerson key={person.handle} person={person} showRole={false} />)}
+                    </ul>
+                  </section>
+                </div>
+
+                <div className="team-active-connector" aria-hidden="true" />
+                <section className="team-card team-downstream team-core-contributors" aria-labelledby="team-core-title">
+                  <h3 id="team-core-title">Core contributors</h3>
                   <ul className="team-tree-list">
                     {smallvecContributors.map((person) => <TeamTreePerson key={person.handle} person={person} />)}
                   </ul>
                 </section>
 
-                <section className="team-tree-group" aria-labelledby="team-former-title">
-                  <h3 id="team-former-title">Former maintainers <span>03</span></h3>
-                  <ul className="team-tree-list">
-                    {formerMaintainers.map((person) => <TeamTreePerson key={person.handle} person={person} showRole={false} />)}
-                  </ul>
-                </section>
-
-                <section className="team-tree-group" aria-labelledby="team-aeon-title">
-                  <h3 id="team-aeon-title">Partners</h3>
-                  <ul className="team-tree-list">
-                    <li className="team-tree-person">
-                      <div className="team-node">
-                        <span className="team-node-avatar team-company-avatar" aria-hidden="true">A</span>
-                        <div className="team-node-copy">
-                          <strong>Aeon Inc.</strong>
-                          <span>SmallVec codebase</span>
-                        </div>
-                      </div>
-                    </li>
-                  </ul>
+                <div className="team-active-connector" aria-hidden="true" />
+                <section className="team-card team-downstream team-community" aria-labelledby="team-community-title">
+                  <h3 id="team-community-title">Community</h3>
+                  <div className="team-community-pool" role="img" aria-label="Community contributor pool">
+                    {Array.from({ length: 10 }, (_, index) => <span key={index} />)}
+                  </div>
                 </section>
               </div>
+
+              <aside className="team-partners-aside" aria-labelledby="team-partners-title">
+                <section className="team-card team-partners">
+                  <h3 id="team-partners-title">Partners</h3>
+                  <div className="team-node team-partner-node">
+                    <span className="team-node-avatar team-company-avatar" aria-hidden="true">A</span>
+                    <div className="team-node-copy">
+                      <strong>Aeon Inc.</strong>
+                      <span>Codebase security research</span>
+                    </div>
+                  </div>
+                </section>
+              </aside>
             </div>
           </div>
         </section>
