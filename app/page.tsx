@@ -97,40 +97,26 @@ function ArrowUpRight() {
   );
 }
 
-function TeamTreePerson({ person, showRole = true }: { person: TeamPerson; showRole?: boolean }) {
-  return (
-    <li className="team-tree-person">
-      <div className="team-node">
-        <img
-          className="team-node-avatar"
-          src={`https://github.com/${person.handle}.png?size=192`}
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          decoding="async"
-        />
-        <div className="team-node-copy">
-          <strong>{person.name}</strong>
-          {showRole && person.role && <span>{person.role}</span>}
-        </div>
-        <a className="team-node-link" href={person.href} aria-label={`${person.action}: ${person.name}`} title={person.action} target="_blank" rel="noreferrer">
-          <ArrowUpRight />
-        </a>
-      </div>
-    </li>
-  );
-}
+const smallvecPeople = [
+  ...smallvecMaintainers,
+  ...individualMaintainers,
+  ...smallvecContributors,
+  ...formerMaintainers.map((person) => ({ ...person, role: "Former maintainer" })),
+];
 
-function TeamConnector({ governance = false }: { governance?: boolean }) {
+function TeamPersonCard({ person }: { person: TeamPerson }) {
   return (
-    <svg className="team-connector" aria-hidden="true" viewBox="0 0 120 32" preserveAspectRatio="none">
-      {governance ? (
-        <>
-          <path className="team-connector-wide" d="M30 0 C30 14 30 16 30 32" fill="none" stroke="currentColor" strokeWidth="1.5" />
-          <path className="team-connector-narrow" d="M60 0 C60 14 30 16 30 32" fill="none" stroke="currentColor" strokeWidth="1.5" />
-        </>
-      ) : <path d="M60 0 C60 14 48 16 60 32" fill="none" stroke="currentColor" strokeWidth="1.5" />}
-    </svg>
+    <article className="contributor-card">
+      <div className="contributor-identity">
+        <img className="contributor-avatar" src={`https://github.com/${person.handle}.png?size=192`} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+        <span className="contributor-name-group">
+          <strong>{person.name}</strong>
+          <span className="contributor-role">{person.role}</span>
+          <span className="contributor-handle">@{person.handle}</span>
+        </span>
+      </div>
+      <a className="contributor-link" href={person.href} target="_blank" rel="noreferrer">{person.action} <ArrowUpRight /></a>
+    </article>
   );
 }
 
@@ -341,64 +327,24 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="team-section" id="contributors" aria-label="SmallVec team structure">
-          <div className="section-wrap">
-            <div className="team-layout">
-              <div className="team-active-tree">
-                <section className="team-card team-governance" aria-labelledby="team-governance-title">
-                  <h3 id="team-governance-title">Project governance</h3>
-                  <ul className="team-tree-list">
-                    {smallvecMaintainers.map((person) => <TeamTreePerson key={person.handle} person={person} />)}
-                  </ul>
-                </section>
-
-                <TeamConnector governance />
-                <div className="team-level-row">
-                  <section className="team-card team-individual-maintainers" aria-labelledby="team-individual-title">
-                    <h3 id="team-individual-title">Individual maintainers</h3>
-                    <ul className="team-tree-list">
-                      {individualMaintainers.map((person) => <TeamTreePerson key={person.handle} person={person} />)}
-                    </ul>
-                  </section>
-
-                  <section className="team-card team-former-maintainers" aria-labelledby="team-former-title">
-                    <h3 id="team-former-title">Former maintainers</h3>
-                    <ul className="team-tree-list">
-                      {formerMaintainers.map((person) => <TeamTreePerson key={person.handle} person={person} showRole={false} />)}
-                    </ul>
-                  </section>
-                </div>
-
-                <TeamConnector />
-                <section className="team-card team-downstream team-core-contributors" aria-labelledby="team-core-title">
-                  <h3 id="team-core-title">Core contributors</h3>
-                  <ul className="team-tree-list">
-                    {smallvecContributors.map((person) => <TeamTreePerson key={person.handle} person={person} />)}
-                  </ul>
-                </section>
-
-                <TeamConnector />
-                <section className="team-card team-downstream team-community" aria-labelledby="team-community-title">
-                  <h3 id="team-community-title">Community</h3>
-                  <div className="team-community-pool" role="img" aria-label="Community contributor pool">
-                    {Array.from({ length: 10 }, (_, index) => <span key={index} />)}
-                  </div>
-                </section>
-              </div>
-
-              <aside className="team-partners-aside" aria-labelledby="team-partners-title">
-                <section className="team-card team-partners">
-                  <h3 id="team-partners-title">Partners</h3>
-                  <div className="team-node team-partner-node">
-                    <span className="team-node-avatar team-company-avatar" aria-hidden="true">A</span>
-                    <div className="team-node-copy">
-                      <strong>Aeon Inc.</strong>
-                      <span>Codebase security research</span>
-                    </div>
-                  </div>
-                </section>
-              </aside>
+        <section className="contributors-section section-wrap" id="contributors">
+          <div className="contributors-heading">
+            <div>
+              <p className="eyebrow">The people behind SmallVec</p>
+              <h2>Meet the SmallVec team</h2>
             </div>
+          </div>
+          <div className="contributors-grid">
+            {smallvecPeople.map((person) => <TeamPersonCard key={person.handle} person={person} />)}
+            <article className="contributor-card contributor-partner-card">
+              <div className="contributor-identity">
+                <span className="contributor-company-mark" aria-hidden="true">A</span>
+                <span className="contributor-name-group">
+                  <strong>Aeon Inc.</strong>
+                  <span className="contributor-role">Security research partner</span>
+                </span>
+              </div>
+            </article>
           </div>
         </section>
 
