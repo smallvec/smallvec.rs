@@ -34,16 +34,6 @@ const smallvecMaintainers: TeamPerson[] = [
   },
 ];
 
-const individualMaintainers: TeamPerson[] = [
-  {
-    handle: "pedrodesu",
-    name: "Pedro Nobre",
-    role: "Fuzzer maintainer",
-    href: "https://github.com/pedrodesu",
-    action: "View GitHub profile",
-  },
-];
-
 const smallvecContributors: TeamPerson[] = [
   {
     handle: "Divyansh089",
@@ -99,7 +89,6 @@ function ArrowUpRight() {
 
 const smallvecPeople = [
   ...smallvecMaintainers,
-  ...individualMaintainers,
   ...smallvecContributors,
   ...formerMaintainers.map((person) => ({ ...person, role: "Former maintainer" })),
 ];
