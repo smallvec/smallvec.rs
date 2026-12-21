@@ -121,6 +121,19 @@ function TeamTreePerson({ person, showRole = true }: { person: TeamPerson; showR
   );
 }
 
+function TeamConnector({ governance = false }: { governance?: boolean }) {
+  return (
+    <svg className="team-connector" aria-hidden="true" viewBox="0 0 120 32" preserveAspectRatio="none">
+      {governance ? (
+        <>
+          <path className="team-connector-wide" d="M30 0 C30 14 30 16 30 32" fill="none" stroke="currentColor" strokeWidth="1.5" />
+          <path className="team-connector-narrow" d="M60 0 C60 14 30 16 30 32" fill="none" stroke="currentColor" strokeWidth="1.5" />
+        </>
+      ) : <path d="M60 0 C60 14 48 16 60 32" fill="none" stroke="currentColor" strokeWidth="1.5" />}
+    </svg>
+  );
+}
+
 export default function Home() {
   return (
     <>
@@ -339,6 +352,7 @@ export default function Home() {
                   </ul>
                 </section>
 
+                <TeamConnector governance />
                 <div className="team-level-row">
                   <section className="team-card team-individual-maintainers" aria-labelledby="team-individual-title">
                     <h3 id="team-individual-title">Individual maintainers</h3>
@@ -355,7 +369,7 @@ export default function Home() {
                   </section>
                 </div>
 
-                <div className="team-active-connector" aria-hidden="true" />
+                <TeamConnector />
                 <section className="team-card team-downstream team-core-contributors" aria-labelledby="team-core-title">
                   <h3 id="team-core-title">Core contributors</h3>
                   <ul className="team-tree-list">
@@ -363,7 +377,7 @@ export default function Home() {
                   </ul>
                 </section>
 
-                <div className="team-active-connector" aria-hidden="true" />
+                <TeamConnector />
                 <section className="team-card team-downstream team-community" aria-labelledby="team-community-title">
                   <h3 id="team-community-title">Community</h3>
                   <div className="team-community-pool" role="img" aria-label="Community contributor pool">
