@@ -14,20 +14,17 @@ const smallvecMaintainers: TeamPerson[] = [
   {
     handle: "alejandro-vaz",
     name: "Alejandro Vaz",
-    role: "Executive director · Maintainer",
+    role: "Executive director",
     href: "https://github.com/sponsors/alejandro-vaz",
     action: "Sponsor on GitHub",
   },
   {
     handle: "GauravPawar101",
     name: "Gaurav Pawar",
-    role: "Paid maintainer",
+    role: "Maintainer",
     href: "https://github.com/sponsors/GauravPawar101",
     action: "Sponsor on GitHub",
   },
-];
-
-const smallvecContributors: TeamPerson[] = [
   {
     handle: "pedrodesu",
     name: "Pedro Nobre",
@@ -35,6 +32,9 @@ const smallvecContributors: TeamPerson[] = [
     href: "https://github.com/pedrodesu",
     action: "View GitHub profile",
   },
+];
+
+const smallvecContributors: TeamPerson[] = [
   {
     handle: "Divyansh089",
     name: "Divyansh Patel",
@@ -69,6 +69,12 @@ const formerMaintainers: TeamPerson[] = [
     handle: "mbrubeck",
     name: "Matt Brubeck",
     href: "https://github.com/mbrubeck",
+    action: "View GitHub profile",
+  },
+  {
+    handle: "emilio",
+    name: "Emilio Cobos Álvarez",
+    href: "https://github.com/emilio",
     action: "View GitHub profile",
   },
 ];
@@ -321,28 +327,28 @@ export default function Home() {
               </div>
               <div className="team-tree-groups">
                 <section className="team-tree-group" aria-labelledby="team-maintainers-title">
-                  <h3 id="team-maintainers-title">Maintainers <span>02</span></h3>
+                  <h3 id="team-maintainers-title">Maintainers <span>03</span></h3>
                   <ul className="team-tree-list">
                     {smallvecMaintainers.map((person) => <TeamTreePerson key={person.handle} person={person} />)}
                   </ul>
                 </section>
 
                 <section className="team-tree-group" aria-labelledby="team-contributors-title">
-                  <h3 id="team-contributors-title">Contributors <span>04</span></h3>
+                  <h3 id="team-contributors-title">Contributors <span>03</span></h3>
                   <ul className="team-tree-list">
                     {smallvecContributors.map((person) => <TeamTreePerson key={person.handle} person={person} />)}
                   </ul>
                 </section>
 
                 <section className="team-tree-group" aria-labelledby="team-former-title">
-                  <h3 id="team-former-title">Former maintainers <span>02</span></h3>
+                  <h3 id="team-former-title">Former maintainers <span>03</span></h3>
                   <ul className="team-tree-list">
                     {formerMaintainers.map((person) => <TeamTreePerson key={person.handle} person={person} showRole={false} />)}
                   </ul>
                 </section>
 
                 <section className="team-tree-group" aria-labelledby="team-aeon-title">
-                  <h3 id="team-aeon-title">Security research</h3>
+                  <h3 id="team-aeon-title">Partners</h3>
                   <ul className="team-tree-list">
                     <li className="team-tree-person">
                       <div className="team-node">
