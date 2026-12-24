@@ -443,6 +443,10 @@ export default function Home() {
 
       <footer className="site-footer section-wrap">
         <Wordmark />
+        <nav className="footer-links" aria-label="Project links">
+          <a href="https://crates.io/crates/smallvec" target="_blank" rel="noreferrer">SmallVec on crates.io</a>
+          <a href="https://github.com/servo" target="_blank" rel="noreferrer">Servo on GitHub</a>
+        </nav>
         <a className="back-to-top" href="#top">Back to top ↑</a>
       </footer>
     </>

@@ -536,6 +536,9 @@ h1 em, h2 em {
 .site-footer { min-height: 93px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); }
 .site-footer .wordmark { font-size: 16px; }
 .site-footer .wordmark-icon { width: 19px; height: 19px; }
+.footer-links { display: flex; align-items: center; gap: 18px; }
+.footer-links a { color: #77685e; font-size: 10px; text-decoration: none; }
+.footer-links a:hover { color: var(--orange-dark); }
 .back-to-top { color: #77685e; text-decoration: none; font-size: 10px; }
 .back-to-top:hover { color: var(--orange-dark); }
 
@@ -685,6 +688,7 @@ h1 em, h2 em {
   .faq-item summary { font-size: 13px; }
 
   .site-footer { min-height: 106px; display: grid; grid-template-columns: 1fr auto; row-gap: 2px; padding-block: 18px; }
+  .footer-links { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; gap: 12px 18px; margin-top: 5px; }
   .back-to-top { grid-column: 2; grid-row: 1; }
   .blog-main { width: min(100% - 40px, 680px); min-height: calc(100svh - 156px); }
   .blog-content { padding-block: 55px 72px; }
