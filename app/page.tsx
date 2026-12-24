@@ -169,13 +169,22 @@ export default function Home() {
                 </p>
               </aside>
             </div>
-            <figure className="about-example">
-              <p className="about-example-label">A graph with small neighbor lists</p>
-              <pre><code>{"use smallvec::SmallVec;\n\ntype NodeId = usize;\n\nstruct Graph {\n    // Each node has a small number of outgoing edges.\n    edges: Vec<SmallVec<NodeId, 4>>,\n}"}</code></pre>
-              <figcaption>
-                Most nodes can keep their edges inline; a node with more than four edges can still grow when needed.
-              </figcaption>
-            </figure>
+            <div className="about-examples">
+              <figure className="about-example">
+                <p className="about-example-label">HTTP request headers</p>
+                <pre><code>{"use smallvec::SmallVec;\n\ntype Header = (String, String);\n\nstruct RequestHeaders {\n    fields: SmallVec<Header, 8>,\n}"}</code></pre>
+                <figcaption>
+                  Requests often have a handful of header fields, but the count can vary. Up to eight header values fit inline; the collection can still grow when needed.
+                </figcaption>
+              </figure>
+              <figure className="about-example">
+                <p className="about-example-label">Graph neighbor lists</p>
+                <pre><code>{"use smallvec::SmallVec;\n\ntype NodeId = usize;\n\nstruct Graph {\n    // Each node has a small number of outgoing edges.\n    edges: Vec<SmallVec<NodeId, 4>>,\n}"}</code></pre>
+                <figcaption>
+                  Most nodes can keep their edges inline; a node with more than four edges can still grow when needed.
+                </figcaption>
+              </figure>
+            </div>
           </div>
         </section>
 

@@ -285,6 +285,8 @@ h1 em, h2 em {
 .about-copy > p:not(.eyebrow) { max-width: 555px; margin: 20px 0 0; color: #62564e; font-size: 14px; line-height: 1.8; }
 .about-copy code { padding: 2px 5px; color: var(--orange-dark); background: #e9d8c8; border-radius: 2px; font-size: .9em; }
 
+.about-examples { min-width: 0; display: grid; gap: 12px; }
+
 .about-guidance {
   max-width: 555px;
   margin-top: 21px;
