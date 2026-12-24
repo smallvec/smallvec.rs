@@ -267,6 +267,48 @@ h1 em, h2 em {
 .hero-quote cite { font-size: 12px; font-style: normal; font-weight: 750; }
 .hero-quote figcaption span { color: var(--muted); font-size: 10px; }
 
+.about-section {
+  padding-block: 66px 70px;
+  background: #f1e6db;
+  border-block: 1px solid #e8d9cb;
+}
+
+.about-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(350px, .95fr);
+  align-items: center;
+  gap: 70px;
+}
+
+.about-copy .eyebrow { margin-bottom: 15px; }
+.about-copy h2 { font-size: clamp(40px, 4.2vw, 53px); line-height: 1.06; }
+.about-copy > p:not(.eyebrow) { max-width: 555px; margin: 20px 0 0; color: #62564e; font-size: 14px; line-height: 1.8; }
+.about-copy code { padding: 2px 5px; color: var(--orange-dark); background: #e9d8c8; border-radius: 2px; font-size: .9em; }
+
+.about-guidance {
+  max-width: 555px;
+  margin-top: 21px;
+  padding: 14px 0 0 16px;
+  border-left: 2px solid var(--orange);
+}
+
+.about-guidance strong { display: block; margin-bottom: 5px; font-size: 11px; }
+.about-guidance p { margin: 0; color: #77685e; font-size: 11px; line-height: 1.7; }
+
+.about-example {
+  min-width: 0;
+  margin: 0;
+  padding: 23px 25px 20px;
+  color: var(--paper);
+  background: #35251d;
+  border-radius: 4px;
+  box-shadow: 0 12px 30px rgba(44, 32, 26, .08);
+}
+
+.about-example-label { margin: 0 0 17px; color: #f5ad7e; font-size: 9px; font-weight: 750; letter-spacing: 1.15px; text-transform: uppercase; }
+.about-example pre { overflow-x: auto; margin: 0; color: #f8eee5; font: 11px/1.8 "SFMono-Regular", Consolas, monospace; }
+.about-example figcaption { margin-top: 16px; padding-top: 13px; border-top: 1px solid rgba(248, 243, 237, .16); color: #cbb8aa; font-size: 10px; line-height: 1.6; }
+
 .stats-strip {
   background: var(--paper-deep);
   border-block: 1px solid #e8d9cb;
@@ -537,6 +579,7 @@ h1 em, h2 em {
   .nav-sponsor { padding-inline: 10px; font-size: 11px; }
   .hero { grid-template-columns: 1fr 1fr; gap: 38px; }
   .hero-quote { padding-left: 23px; }
+  .about-inner { grid-template-columns: minmax(0, 1fr) minmax(320px, .95fr); gap: 38px; }
   .story-content { margin-left: 18%; gap: 50px; }
   .work-inner { gap: 45px; }
   .use-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -581,6 +624,13 @@ h1 em, h2 em {
   .hero-actions { align-items: flex-start; flex-direction: column; gap: 17px; }
   .hero-quote { max-width: 540px; }
   .hero-quote blockquote { font-size: 18px; }
+
+  .about-section { padding-block: 48px; }
+  .about-inner { grid-template-columns: 1fr; gap: 26px; }
+  .about-copy h2 { font-size: clamp(39px, 9vw, 48px); letter-spacing: -1.8px; }
+  .about-copy > p:not(.eyebrow) { font-size: 13px; }
+  .about-example { padding: 20px 17px 17px; }
+  .about-example pre { font-size: 10px; }
 
   .stats-inner { grid-template-columns: repeat(2, 1fr); padding-block: 14px; }
   .stat-item { min-height: 79px; padding-left: 16px; }

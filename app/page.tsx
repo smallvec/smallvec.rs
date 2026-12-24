@@ -151,6 +151,34 @@ export default function Home() {
           </figure>
         </section>
 
+        <section className="about-section" id="about" aria-labelledby="about-title">
+          <div className="section-wrap about-inner">
+            <div className="about-copy">
+              <p className="eyebrow">A vector for small collections</p>
+              <h2 id="about-title">What is <em>SmallVec?</em></h2>
+              <p>
+                <code>SmallVec&lt;T, N&gt;</code> is a vector-like collection that stores up to <code>N</code> elements inline. When it grows beyond that capacity, it can allocate and keep growing, so the collection remains fundamentally unbounded.
+              </p>
+              <p>
+                SmallVec shines when the amount of data is usually low, but many vector-like structures need to be created and can still grow. Its inline capacity saves allocations and improves cache locality. It can also be useful in resource-constrained environments.
+              </p>
+              <aside className="about-guidance">
+                <strong>Choose capacity for the typical case.</strong>
+                <p>
+                  The median input length is more useful than the average. If a collection often outgrows its inline capacity, benchmark against <code>Vec</code>; if its size is always bounded, consider <code>ArrayVec</code>.
+                </p>
+              </aside>
+            </div>
+            <figure className="about-example">
+              <p className="about-example-label">A graph with small neighbor lists</p>
+              <pre><code>{"use smallvec::SmallVec;\n\ntype NodeId = usize;\n\nstruct Graph {\n    // Each node has a small number of outgoing edges.\n    edges: Vec<SmallVec<NodeId, 4>>,\n}"}</code></pre>
+              <figcaption>
+                Most nodes can keep their edges inline; a node with more than four edges can still grow when needed.
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
         <section className="stats-strip" id="impact" aria-label="SmallVec usage statistics">
           <div className="stats-inner">
             <div className="stat-item"><strong>1.5<span>B</span></strong><span>downloads overall</span></div>
