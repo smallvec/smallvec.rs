@@ -120,8 +120,8 @@ export default function Home() {
             <p className="eyebrow"><span className="status-dot" /> Open source, maintained in the open</p>
             <h1>Help fund SmallVec’s ongoing <em>maintenance.</em></h1>
             <p className="hero-description">
-              SmallVec is used inside the Rust compiler and depended on by more than
-              160,000 crates. The $250 monthly level supports the second
+              SmallVec is used inside the Rust compiler and has more than 175,000
+              transitive dependents. The $250 monthly level supports the second
               maintainer’s work. We now need $500 per month to fund SmallVec’s
               ongoing maintenance. One-time sponsorships are appreciated too.
             </p>
@@ -190,10 +190,10 @@ export default function Home() {
 
         <section className="stats-strip" id="impact" aria-label="SmallVec usage statistics">
           <div className="stats-inner">
-            <div className="stat-item"><strong>1.5<span>B</span></strong><span>downloads overall</span></div>
-            <div className="stat-item"><strong>160<span>k</span></strong><span>dependent crates</span></div>
+            <div className="stat-item"><strong>1.8<span>B</span></strong><span>downloads overall</span></div>
+            <div className="stat-item"><strong>175<span>k</span></strong><span>transitive dependents</span></div>
             <div className="stat-item"><strong>40<span>%</span></strong><span>of the Rust ecosystem</span></div>
-            <div className="stat-item"><strong>425<span>M</span></strong><span>downloads in the last 90 days</span></div>
+            <div className="stat-item"><strong>525<span>M</span></strong><span>downloads in the last 90 days</span></div>
           </div>
           <p className="stats-source">
             Figures as of November 2026. Download counts: <a href="https://crates.io/crates/smallvec" target="_blank" rel="noreferrer">crates.io</a>.
@@ -275,7 +275,7 @@ export default function Home() {
             </div>
             <div className="story-text">
               <p>
-                I'm Alejandro, I'm the maintainer of SmallVec, a widely used Rust crate with 1.5B downloads and more than 160k dependents used by 40% of all the crates on the ecosystem. Although it is so widespread, SmallVec is one of those pieces of invisible foundational infrastructure that sits at the bottom of dependency graphs unattended.
+                I'm Alejandro, I'm the maintainer of SmallVec, a widely used Rust crate with 1.8B downloads and more than 175k transitive dependents used by 40% of all the crates on the ecosystem. Although it is so widespread, SmallVec is one of those pieces of invisible foundational infrastructure that sits at the bottom of dependency graphs unattended.
               </p>
               <p>
                 SmallVec recently went through a 10-month period practically abandoned and without maintainer, time in which some security vulnerabilities appeared and the data structure fell behind the standard library API parity whilst the backlog of PRs and issues reached just over two years.

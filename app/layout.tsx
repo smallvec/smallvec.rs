@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "SmallVec — Support ongoing maintenance",
     description:
-      "Help fund SmallVec’s ongoing maintenance with the $500 monthly goal. SmallVec is used inside the Rust compiler and depended on by more than 160,000 crates.",
+      "Help fund SmallVec’s ongoing maintenance with the $500 monthly goal. SmallVec is used inside the Rust compiler and has more than 175,000 transitive dependents.",
     url: "https://smallvec.rs",
     siteName: "SmallVec",
     type: "website",
