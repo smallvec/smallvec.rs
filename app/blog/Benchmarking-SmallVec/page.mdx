@@ -1,0 +1,42 @@
+# Benchmarking SmallVec
+
+Unlike most high-profile applications, benchmarking SmallVec requires a different approach rather than simply running Criterion benchmarks.
+
+In this blog post we explain why SmallVec doesn't use Criterion, what should be used instead, and why other low-level libraries that implement tiny abstractions should follow this path.
+
+## Timing Hell
+
+Criterion is the most widely used benchmarking tool on the Rust ecosystem. It is because of a simple reason, native benchmarking on the standard library is still unstable, and Criterion often returns better diagnostics.
+
+There's one small problem with Criterion though, one fundamental problem. It measures time. Sure, isn't that what we want? Why is that not a good thing for SmallVec?
+
+When measuring the performance of these kinds of abstractions like SmallVec, operations usually take a few hundred cycles. They take so little, and are so CPU-bound, that small changes in power saving modes of the machine, or in codegen, or just even CPU predictions, alter benchmark results a lot.
+
+Back a few months ago, when we still had the old Criterion benchmarks, it wouldn't be uncommon for you to experience this: you benchmark the library, it looks good. You benchmark it again, and suddenly there are random plus-minus 10-20% variations on the same benchmarks without having changed any code. Not to mention, it was completely machine-dependent, and each member of our team got completely different results locally.
+
+## The Alternative
+
+We needed something better. Fortunately, one of us came up with the idea of benchmarking instruction counts rather than measuring time as such.
+
+We experimented with a few tools. There was some online utility in which you plugged in some Rust code and it told you an estimate and showed you the assembly. Good, but too cumbersome.
+
+We tried `cargo-show-asm` and a few other things. Not very awesome, but we knew we had to improve our benchmarking to something more reliable.
+
+Then we came across Valgrind/Callgrind. So Callgrind is a Linux utility that estimates the instruction count, memory accesses, and CPU cycles that a piece of could would take. It is kind of a sophisticated tool, much more reliable than measuring time.
+
+It wasn't too long until we realized it was much better than what we had. We set it up on our GitHub Actions CI, and not long after we were judging performance improvements by what the CPU cycles number said.
+
+Looking at that number, which was consistent, available on CI, and sensible to extremely tiny changes that you wouldn't even know if improve or hurt performance; allowed us to push through the last bit of performance optimization on SmallVec before the V2 release.
+
+## Use Cases
+
+Now, let's be real. When should you use Valgrind/Callgrind instead of normal Criterion benches? You could guess probably not on a REST API, that wouldn't make sense.
+
+Our work on SmallVec has shown us that at least around our whole codebase, Callgrind is significantly more useful than Criterion was. It is very likely that if you are building low-level Rust that it'd be better for you as well. That includes:
+- primitives and collections
+- algorithms
+- tokenizers and parsers
+- databases
+etc.
+
+We urge you to try it for some time, and see what happens. You might discover that for your particular application, counting cycles is more precise and significant than counting milliseconds that can vary a lot.
