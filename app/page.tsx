@@ -386,6 +386,13 @@ export default function Home() {
               </div>
               <span>Visit website <ArrowUpRight /></span>
             </a>
+            <a className="project-sponsor-card" href="https://github.com/seferino-fernandez" target="_blank" rel="noreferrer">
+              <div className="project-sponsor-brand">
+                <img src="https://github.com/seferino-fernandez.png?size=192" alt="" aria-hidden="true" width={72} height={72} loading="lazy" decoding="async" />
+                <strong>@seferino-fernandez</strong>
+              </div>
+              <span>View GitHub profile <ArrowUpRight /></span>
+            </a>
           </div>
         </section>
 
